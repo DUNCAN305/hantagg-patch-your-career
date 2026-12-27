@@ -6,8 +6,8 @@
    ========================================================================== */
 
 window.HANTAGG_PYC_CONFIG = {
-  // Google Apps Script Web App URL (배포 후 붙여넣고 커밋하면 즉시 실연동 활성화)
-  API_BASE: "",
+  // Google Apps Script Web App URL (실연동 완료)
+  API_BASE: "https://script.google.com/macros/s/AKfycbyvauB7iQj6-Zvqbalw4DR6YmXu4ap2RsBJxLhcqmZuMl5e0MWJgepndAFZah8XHX0T/exec",
   // 배포된 GitHub Pages URL (이메일·알림 링크 표시용)
   SITE_URL: "https://duncan305.github.io/hantagg-patch-your-career",
   // 기본 무통장 입금 계좌 표시용 (서버/시트 설정이 우선 적용됨)
