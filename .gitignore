@@ -1,0 +1,9 @@
+# Runtime data, uploaded resumes, local backend & private Apps Script (never expose on public GitHub Pages)
+data/
+gas/
+server.py
+__pycache__/
+*.pyc
+.env
+.DS_Store
+Thumbs.db
