@@ -408,26 +408,26 @@
           const p = polar(i, lvl);
           return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
         });
-        return `<polygon points="${pts.join(" ")}" fill="${lvl === 1 ? "#f5f8ff" : "none"}" stroke="#d6e4ff" stroke-width="1" />`;
+        return `<polygon points="${pts.join(" ")}" fill="${lvl === 1 ? "#f8f9fb" : "none"}" stroke="#e5e7eb" stroke-width="1" />`;
       })
       .join("");
 
     const axisLines = axes
       .map((_, i) => {
         const p = polar(i, 1);
-        return `<line x1="${cx}" y1="${cy}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="#d6e4ff" stroke-width="1" />`;
+        return `<line x1="${cx}" y1="${cy}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="#e5e7eb" stroke-width="1" />`;
       })
       .join("");
 
     const dataPts = axes.map((a, i) => polar(i, a.score / 100));
     const dataPolygon = `<polygon points="${dataPts
       .map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`)
-      .join(" ")}" fill="rgba(26, 101, 255, 0.18)" stroke="#1a65ff" stroke-width="2.2" />`;
+      .join(" ")}" fill="rgba(22, 82, 240, 0.14)" stroke="#1652f0" stroke-width="2" />`;
 
     const dataDots = dataPts
       .map(
         (p) =>
-          `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.6" fill="#1a65ff" stroke="#ffffff" stroke-width="1.5" />`
+          `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.4" fill="#1652f0" stroke="#ffffff" stroke-width="1.5" />`
       )
       .join("");
 
@@ -436,7 +436,7 @@
         const p = polar(i, 1.24);
         const anchor = Math.abs(p.x - cx) < 10 ? "middle" : p.x > cx ? "start" : "end";
         const dy = Math.abs(p.x - cx) < 10 ? (p.y < cy ? -4 : 10) : 4;
-        return `<text x="${p.x.toFixed(1)}" y="${(p.y + dy).toFixed(1)}" text-anchor="${anchor}" fill="#334155" font-size="11.5" font-weight="700" font-family="Pretendard, sans-serif">${a.label}</text>`;
+        return `<text x="${p.x.toFixed(1)}" y="${(p.y + dy).toFixed(1)}" text-anchor="${anchor}" fill="#1f2937" font-size="11" font-weight="600" font-family="Pretendard Variable, Pretendard, sans-serif">${a.label}</text>`;
       })
       .join("");
 
@@ -684,7 +684,7 @@
             <div class="lookup-meta">
               <div><strong>${escapeHtml(m.name)}</strong> (${escapeHtml(m.cafeNickname || "-")}) · ${escapeHtml(m.cafeGradeLabel)} · ${escapeHtml(m.bundleLabel)} · <strong class="mono text-blue">${formatKRW(m.totalPrice)}</strong></div>
               <div style="margin-top:4px;color:#475569;">${escapeHtml(meta.desc)}</div>
-              ${m.scheduledAt ? `<div class="lookup-schedule-pill">📅 확정 상담 일시: ${escapeHtml(m.scheduledAt)}</div>` : ""}
+              ${m.scheduledAt ? `<div class="lookup-schedule-pill">확정 상담 일시: ${escapeHtml(m.scheduledAt)}</div>` : ""}
               ${
                 m.latestNotice
                   ? `<div style="margin-top:8px;font-size:0.78rem;color:#64748b;">최근 안내 (${escapeHtml(m.latestNotice.sentAt)}): ${escapeHtml(m.latestNotice.stage)} — ${escapeHtml(m.latestNotice.result)}</div>`
@@ -956,7 +956,7 @@
           if (filter === "all") {
             matcherResult.hidden = true;
           } else {
-            matcherResult.textContent = `💡 추천 결과: ${DATA.matcherMessages[filter].text}`;
+            matcherResult.textContent = `추천 결과 · ${DATA.matcherMessages[filter].text}`;
             matcherResult.hidden = false;
           }
         }

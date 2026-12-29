@@ -4,6 +4,7 @@
 
 .admin-body {
   min-height: 100vh;
+  background: var(--bg-tinted);
 }
 
 .auth-gate {
@@ -16,12 +17,12 @@
 
 .auth-card {
   width: 100%;
-  max-width: 440px;
+  max-width: 420px;
   background: #ffffff;
-  border: 1.5px solid var(--border-blue);
-  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
   padding: 34px 30px;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
 }
 
 .auth-card h1 {
@@ -75,8 +76,8 @@
 }
 
 .kpi-card.kpi-blue {
-  background: linear-gradient(135deg, #1659f5 0%, #2563eb 100%);
-  border-color: transparent;
+  background: var(--bg-dark);
+  border-color: var(--bg-dark);
   color: #ffffff;
 }
 
@@ -273,7 +274,7 @@
 
 .status-pill.st-PAYMENT_PENDING { background: var(--amber-50); color: var(--amber-600); }
 .status-pill.st-PAYMENT_CONFIRMED { background: var(--blue-50); color: var(--blue-700); }
-.status-pill.st-SCHEDULED { background: var(--violet-50); color: var(--violet-600); }
+.status-pill.st-SCHEDULED { background: var(--bg-subtle); color: var(--ink-950); }
 .status-pill.st-COMPLETED { background: var(--emerald-50); color: var(--emerald-600); }
 .status-pill.st-CANCELLED { background: var(--rose-50); color: var(--rose-600); }
 
@@ -462,9 +463,9 @@
 /* Composer Card */
 .composer-card {
   background: #ffffff;
-  border: 1.5px solid var(--border-blue);
+  border: 1px solid var(--border-light);
   border-radius: var(--radius-md);
-  padding: 20px;
+  padding: 22px;
   margin-bottom: 18px;
   display: flex;
   flex-direction: column;
