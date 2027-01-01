@@ -46,8 +46,10 @@
     const bundleObj = DATA.bundles[state.bundle] || DATA.bundles.none;
     const bundleSavings = bundleObj.regularPrice - bundleObj.bundlePrice;
 
-    const totalPrice = actualConsult + bundleObj.bundlePrice;
-    const totalSavings = gradeDiscount + bundleSavings;
+    const subtotal = actualConsult + bundleObj.bundlePrice;
+    const bundleDiscount = bundleObj.comboDiscount || 0;
+    const totalPrice = subtotal - bundleDiscount;
+    const totalSavings = gradeDiscount + bundleSavings + bundleDiscount;
 
     return {
       mentor,
@@ -56,6 +58,7 @@
       gradeDiscount,
       bundleObj,
       bundleSavings,
+      bundleDiscount,
       totalPrice,
       totalSavings
     };
@@ -317,6 +320,8 @@
     const bundleRow = document.getElementById("summaryBundleRow");
     const bundleNameEl = document.getElementById("summaryBundleName");
     const bundlePriceEl = document.getElementById("summaryBundlePrice");
+    const bundleDiscountRow = document.getElementById("summaryBundleDiscountRow");
+    const bundleDiscountEl = document.getElementById("summaryBundleDiscount");
     const reviewRow = document.getElementById("summaryReviewRow");
     const reviewNote = document.getElementById("summaryReviewNote");
     const savingsBadge = document.getElementById("summarySavingsBadge");
@@ -335,6 +340,11 @@
       bundleRow.hidden = state.bundle === "none";
       bundleNameEl.textContent = calc.bundleObj.label;
       bundlePriceEl.textContent = `+${formatKRW(calc.bundleObj.bundlePrice)}`;
+    }
+
+    if (bundleDiscountRow && bundleDiscountEl) {
+      bundleDiscountRow.hidden = calc.bundleDiscount <= 0;
+      bundleDiscountEl.textContent = `-${formatKRW(calc.bundleDiscount)}`;
     }
 
     if (reviewRow && reviewNote) {
