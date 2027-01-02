@@ -562,7 +562,7 @@
       `희망 멘토: ${rec.mentorName} (${rec.mentorExperience})`,
       `카페 등급: ${rec.cafeGradeLabel}`,
       `커리어 리포트 결합: ${rec.bundleLabel}`,
-      `후기 작성 5,000원 할인 참여: ${rec.reviewDiscount ? "예정" : "미선택"}`,
+      rec.reviewDiscount ? "후기 작성 5,000원 할인 참여: 예정" : null,
       `예상 결제 금액: ${formatKRW(rec.totalPrice)}`,
       `입금 계좌: ${bank.bankName} ${bank.bankAccount} (${bank.bankHolder})`,
       `----------------------------------------`,
@@ -659,7 +659,7 @@
     resultEl.hidden = false;
 
     if (!matches || matches.length === 0) {
-      resultEl.innerHTML = `<div class="history-empty">일치하는 접수 내역을 찾지 못했습니다.<br />접수 번호(예: PYC-20261227-1234) 또는 신청 시 입력한 이메일을 다시 확인해 주세요.</div>`;
+      resultEl.innerHTML = `<div class="history-empty">일치하는 접수 내역을 찾지 못했습니다.<br />접수 번호(예: PYC-20270104-1234) 또는 신청 시 입력한 이메일을 다시 확인해 주세요.</div>`;
       return;
     }
 
